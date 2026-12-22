@@ -6,7 +6,7 @@ Tauri 2 + Rust + Vue 3 + TypeScript + Pinia + Naive UI + ECharts 桌面客户端
 与设置页也可修改）。
 
 实际验证范围与未验边界见
-[PHASE6_VERIFICATION.md](../docs/development/PHASE6_VERIFICATION.md)。
+[PHASE6_VERIFICATION.md](https://github.com/yulutianchangjun/SmartHomeHub-docs/blob/main/development/PHASE6_VERIFICATION.md)。
 
 ## 环境
 

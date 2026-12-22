@@ -95,8 +95,8 @@ watch(
       <div class="app-root" :class="appearance.isDark ? 'theme-dark' : 'theme-light'">
         <div v-if="auth.phase === 'booting'" class="boot-screen">
           <div class="boot-mark"><span class="brand-leaf">栖</span></div>
-          <p class="boot-title">栖境</p>
-          <p class="boot-sub">SMART ENVIRONMENT HUB</p>
+          <p class="boot-title">SmartHomeHub</p>
+          <p class="boot-sub">SMART HOME HUB</p>
           <div class="boot-loader"><span></span><span></span><span></span></div>
         </div>
         <RouterView v-else />

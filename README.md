@@ -1,8 +1,8 @@
-# 栖境 · Smart Env Hub 桌面控制台（Phase 6）
+# SmartHomeHub 智能家居桌面控制台（Phase 6）
 
 Tauri 2 + Rust + Vue 3 + TypeScript + Pinia + Naive UI + ECharts 桌面客户端。
 只调用后端 REST `/api/v1` 与 STOMP WebSocket `/ws/v1`，不直连 MQTT/GPIO。
-默认服务器 `http://127.0.0.1:8080`（可用 `VITE_SMART_ENV_SERVER_URL` 覆盖，登录页
+默认服务器 `http://127.0.0.1:8080`（可用 `VITE_SMARTHOMEHUB_SERVER_URL` 覆盖，登录页
 与设置页也可修改）。
 
 实际验证范围与未验边界见

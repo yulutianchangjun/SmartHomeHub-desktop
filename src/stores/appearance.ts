@@ -2,7 +2,7 @@ import { computed, ref } from 'vue'
 import { defineStore } from 'pinia'
 
 export type ThemePreference = 'auto' | 'light' | 'dark'
-const STORAGE_KEY = 'smartenvhub.theme'
+const STORAGE_KEY = 'smarthomehub.theme'
 
 function readStored(): ThemePreference {
   try {

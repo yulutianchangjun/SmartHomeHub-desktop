@@ -2,6 +2,7 @@ import {
   parseAutomationLog,
   parseCommand,
   parseConfig,
+  parseDeviceBinding,
   parseDeviceSummary,
   parseDeviceView,
   parseHistory,
@@ -12,11 +13,13 @@ import {
   parseLatest,
   parseEvent,
   parseOperationLog,
+  parseUnbindResult,
   type AppUser,
   type AutomationLog,
   type AutomationRule,
   type CommandDto,
   type ConfigDto,
+  type DeviceBinding,
   type DeviceEvent,
   type DeviceSummary,
   type DeviceView,
@@ -25,6 +28,7 @@ import {
   type PageResult,
   type TelemetryHistory,
   type TelemetryLatest,
+  type UnbindResult,
 } from '@/types/contracts'
 import { ApiClient } from './http'
 import { getApiContext } from './runtime'
@@ -91,6 +95,12 @@ export const api = {
       if (!Array.isArray(data)) return []
       return data.map(parseDeviceSummary)
     })
+  },
+  bindDevice(sn: string): Promise<DeviceBinding> {
+    return client.post<unknown>('/devices/bind', { sn }).then(parseDeviceBinding)
+  },
+  unbindDevice(deviceId: string): Promise<UnbindResult> {
+    return client.delete<unknown>(`/devices/${seg(deviceId)}/binding`).then(parseUnbindResult)
   },
   getDevice(deviceId: string): Promise<DeviceView> {
     return client.get<unknown>(`/devices/${seg(deviceId)}`).then(parseDeviceView)

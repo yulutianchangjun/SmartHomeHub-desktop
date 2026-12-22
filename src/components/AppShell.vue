@@ -9,6 +9,7 @@ import {
   History,
   LayoutDashboard,
   Leaf,
+  Link2,
   Monitor,
   Moon,
   ScrollText,
@@ -18,6 +19,7 @@ import {
   Thermometer,
 } from '@lucide/vue'
 import RealtimeBadge from './RealtimeBadge.vue'
+import DeviceBindingModal from './DeviceBindingModal.vue'
 import { useAppearanceStore } from '@/stores/appearance'
 import type { ThemePreference } from '@/stores/appearance'
 import { useAuthStore } from '@/stores/auth'
@@ -112,8 +114,8 @@ const todayLabel = computed(() =>
           <Leaf :size="21" :stroke-width="2.1" />
         </div>
         <div class="brand-type">
-          <p class="brand-name">栖境</p>
-          <p class="brand-sub">SMART ENV HUB</p>
+          <p class="brand-name">SmartHomeHub</p>
+          <p class="brand-sub">SMART HOME HUB</p>
         </div>
       </div>
 
@@ -130,7 +132,7 @@ const todayLabel = computed(() =>
           >
             <option v-if="!deviceOptions.length" value="">暂无设备</option>
             <option v-for="item in deviceOptions" :key="item.deviceId" :value="item.deviceId">
-              {{ item.name }} · {{ item.deviceId }}
+              {{ item.name }} · {{ item.sn || item.deviceId }}
             </option>
           </select>
           <ChevronDown :size="15" class="pick-chevron" />
@@ -139,6 +141,11 @@ const todayLabel = computed(() =>
           {{ currentSummary ? availabilityLabel(currentSummary.availability) : '等待设备上报' }}
           <span v-if="currentSummary"> · {{ currentSummary.model || '未知型号' }}</span>
         </p>
+        <p v-if="currentSummary?.sn" class="pick-sn">SN {{ currentSummary.sn }}</p>
+        <button type="button" class="bind-trigger" @click="devices.openBindingDialog()">
+          <Link2 :size="13" />
+          绑定新设备
+        </button>
       </div>
 
       <nav class="nav-block" aria-label="主导航">
@@ -188,8 +195,8 @@ const todayLabel = computed(() =>
     <div class="main-area">
       <header class="topbar">
         <div class="topbar-title">
-          <p class="eyebrow top-eyebrow">{{ route.meta.eyebrow || 'SMART ENVIRONMENT HUB' }}</p>
-          <h1>{{ route.meta.title || '栖境' }}</h1>
+          <p class="eyebrow top-eyebrow">{{ route.meta.eyebrow || 'SMART HOME HUB' }}</p>
+          <h1>{{ route.meta.title || 'SmartHomeHub' }}</h1>
           <p class="topbar-desc">{{ route.meta.description }}</p>
         </div>
         <div class="topbar-actions">
@@ -221,6 +228,7 @@ const todayLabel = computed(() =>
         </RouterView>
       </main>
     </div>
+    <DeviceBindingModal v-model:show="devices.bindingDialogOpen" />
   </div>
 </template>
 
@@ -345,6 +353,30 @@ const todayLabel = computed(() =>
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+.pick-sn {
+  margin: 4px 5px 0;
+  color: var(--sidebar-muted);
+  font-size: 10px;
+  font-family: 'SFMono-Regular', Consolas, monospace;
+  letter-spacing: 0.02em;
+  overflow-wrap: anywhere;
+}
+.bind-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin: 8px 5px 0;
+  padding: 3px 0;
+  border: 0;
+  background: transparent;
+  color: #7ee3c3;
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+.bind-trigger:hover {
+  color: #b5f5e3;
 }
 .nav-block {
   display: flex;

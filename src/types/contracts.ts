@@ -1,4 +1,4 @@
-// DTOs and defensive parsers for the public Smart Environment Hub contract.
+// DTOs and defensive parsers for the public SmartHomeHub contract.
 // The backend remains the source of truth; absent optional values stay null
 // instead of being replaced with invented hardware state.
 
@@ -104,6 +104,8 @@ export function parseLoginResult(value: unknown): LoginResult {
 
 export interface DeviceSummary {
   deviceId: string
+  /** SN printed on the device label; used to claim (bind) the device. */
+  sn: string
   name: string
   model: string
   firmwareVersion: string | null
@@ -123,6 +125,7 @@ export function parseDeviceSummary(value: unknown): DeviceSummary {
   const j = obj(value)
   return {
     deviceId: str(j.deviceId),
+    sn: str(j.sn, ''),
     name: str(j.name, '未命名设备'),
     model: str(j.model),
     firmwareVersion: strOrNull(j.firmwareVersion),
@@ -136,6 +139,36 @@ export function parseDeviceSummary(value: unknown): DeviceSummary {
     automationAppliedVersion: numOrNull(j.automationAppliedVersion),
     stateReportedAt: iso(j.stateReportedAt),
     updatedAt: iso(j.updatedAt),
+  }
+}
+
+export interface DeviceBinding {
+  deviceId: string
+  sn: string
+  boundAt: string | null
+}
+
+export function parseDeviceBinding(value: unknown): DeviceBinding {
+  const j = obj(value)
+  return {
+    deviceId: str(j.deviceId),
+    sn: str(j.sn),
+    boundAt: iso(j.boundAt),
+  }
+}
+
+export interface UnbindResult {
+  deviceId: string
+  unbound: boolean
+  removed: boolean
+}
+
+export function parseUnbindResult(value: unknown): UnbindResult {
+  const j = obj(value)
+  return {
+    deviceId: str(j.deviceId),
+    unbound: bool(j.unbound),
+    removed: bool(j.removed),
   }
 }
 

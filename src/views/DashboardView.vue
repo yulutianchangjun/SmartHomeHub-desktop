@@ -160,8 +160,11 @@ async function switchMode(target: 'automatic' | 'manual') {
     <div v-else-if="noDevice" class="card empty-device">
       <div class="empty-mark"><Cpu :size="28" /></div>
       <h3>还没有可用的设备</h3>
-      <p>当后端登记并接入第一台环境节点后，实时数据会自动出现在这里。</p>
-      <n-button type="primary" :loading="devices.loadingDevices" @click="refresh">重新加载设备</n-button>
+      <p>输入设备标签上的 SN 完成绑定，绑定后的环境节点会自动出现在这里。</p>
+      <div class="empty-actions">
+        <n-button type="primary" @click="devices.openBindingDialog()">绑定设备</n-button>
+        <n-button :loading="devices.loadingDevices" @click="refresh">重新加载设备</n-button>
+      </div>
     </div>
 
     <template v-else-if="summary">
@@ -191,6 +194,7 @@ async function switchMode(target: 'automatic' | 'manual') {
             </button>
           </div>
           <dl class="hero-facts">
+            <div><dt>设备 SN</dt><dd class="mono">{{ summary.sn || '—' }}</dd></div>
             <div><dt>设备型号</dt><dd>{{ summary.model || '—' }}</dd></div>
             <div><dt>固件版本</dt><dd class="mono">{{ summary.firmwareVersion || '—' }}</dd></div>
             <div><dt>配置版本</dt><dd class="mono">v{{ summary.configVersion }} → {{ summary.appliedVersion == null ? '待确认' : `v${summary.appliedVersion}` }}</dd></div>
@@ -423,6 +427,7 @@ async function switchMode(target: 'automatic' | 'manual') {
 }
 .empty-device h3 { margin: 4px 0 0; font-size: 20px; }
 .empty-device p { color: var(--muted); margin: 0 0 8px; font-size: 13px; }
+.empty-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
 .empty-mark {
   width: 64px;
   height: 64px;

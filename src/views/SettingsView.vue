@@ -7,8 +7,10 @@ import {
   Check,
   Clock3,
   Info,
+  Link2,
   Moon,
   Monitor,
+  Plus,
   RefreshCw,
   Save,
   ScrollText,
@@ -49,6 +51,22 @@ const configSaving = ref(false)
 const configError = ref('')
 const configSavedVersion = ref<number | null>(null)
 const lastSavedAt = ref<string | null>(null)
+const confirmUnbindId = ref<string | null>(null)
+
+async function unbindDevice(deviceId: string) {
+  if (confirmUnbindId.value !== deviceId) {
+    confirmUnbindId.value = deviceId
+    return
+  }
+  confirmUnbindId.value = null
+  try {
+    const result = await devices.unbindDevice(deviceId)
+    if (result.removed) message.success('已解除该设备与当前账户的绑定')
+    else message.info('当前账户未绑定该设备；管理员仍可查看全部设备')
+  } catch (caught) {
+    message.error(friendlyError(caught))
+  }
+}
 
 const dirty = computed(() => {
   const c = config.value
@@ -239,6 +257,44 @@ onMounted(() => {
       </section>
     </div>
 
+    <section class="card device-binding-card">
+      <div class="card-head">
+        <div>
+          <p class="eyebrow"><Link2 :size="13" /> DEVICE BINDING</p>
+          <h3 class="card-title">设备绑定</h3>
+          <p class="card-subtitle">用设备 SN 将环境节点绑定到当前账户。普通成员只能看到自己绑定的设备。</p>
+        </div>
+        <n-button type="primary" size="small" :loading="devices.bindingSubmitting" @click="devices.openBindingDialog()">
+          <template #icon><Plus :size="14" /></template>绑定新设备
+        </n-button>
+      </div>
+
+      <div v-if="!devices.devices.length" class="config-empty">
+        <p>还没有可用的设备。点击「绑定新设备」，输入设备标签上的 SN 即可完成绑定。</p>
+      </div>
+      <div v-else class="binding-list">
+        <article v-for="item in devices.devices" :key="item.deviceId" class="binding-row">
+          <div class="binding-copy">
+            <strong>{{ item.name }}</strong>
+            <span class="mono binding-sn">SN {{ item.sn || '—' }}</span>
+            <span class="binding-id mono">{{ item.deviceId }}</span>
+          </div>
+          <n-button
+            size="small"
+            :secondary="confirmUnbindId !== item.deviceId"
+            :type="confirmUnbindId === item.deviceId ? 'error' : 'default'"
+            :loading="devices.bindingSubmitting"
+            @click="unbindDevice(item.deviceId)"
+          >
+            {{ confirmUnbindId === item.deviceId ? '再点一次确认解绑' : '解绑' }}
+          </n-button>
+        </article>
+      </div>
+      <p class="binding-tip">
+        解绑只移除当前账户与设备的关联，不会删除遥测或自动化数据。管理员可查看全部设备，但解绑不会隐藏设备。
+      </p>
+    </section>
+
     <section class="card device-config-card">
       <div class="card-head">
         <div>
@@ -261,7 +317,7 @@ onMounted(() => {
           <label class="picker-label" for="settings-device">配置目标</label>
           <select id="settings-device" class="picker-select" :value="deviceId" @change="chooseDevice">
             <option v-for="item in devices.devices" :key="item.deviceId" :value="item.deviceId">
-              {{ item.name }} · {{ item.deviceId }}
+              {{ item.name }} · {{ item.sn || item.deviceId }}
             </option>
           </select>
           <span v-if="view" class="tone-pill" :class="view.summary.online ? 'tone-success' : 'tone-neutral'">
@@ -337,7 +393,7 @@ onMounted(() => {
       <section class="card about-card">
         <div class="about-mark"><User :size="18" /></div>
         <div>
-          <h3 class="card-title">栖境 · 智能环境工作台</h3>
+          <h3 class="card-title">SmartHomeHub · 智能家居工作台</h3>
           <p class="card-subtitle">Tauri 2 · Vue 3 · Pinia · ECharts · 桌面客户端 v0.1.0</p>
         </div>
         <span class="about-pill">DESKTOP</span>
@@ -382,6 +438,15 @@ onMounted(() => {
 .connection-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 10px; }
 .connection-tip { margin: 10px 0 12px; font-size: 10px; color: var(--muted); line-height: 1.6; }
 .device-config-card { padding: 22px 24px; }
+.device-binding-card { padding: 22px 24px; }
+.device-binding-card .card-head .eyebrow { display: inline-flex; align-items: center; gap: 5px; margin: 0 0 6px; color: var(--brand-strong); font-size: 9.5px; }
+.binding-list { margin-top: 15px; display: flex; flex-direction: column; gap: 7px; }
+.binding-row { display: flex; align-items: center; gap: 12px; padding: 10px 13px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-soft); }
+.binding-copy { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 12px; flex: 1; min-width: 0; }
+.binding-copy strong { font-size: 12px; }
+.binding-sn { font-size: 10.5px; color: var(--text-soft); }
+.binding-id { font-size: 9.5px; color: var(--faint); }
+.binding-tip { margin: 12px 0 0; font-size: 10px; line-height: 1.6; color: var(--muted); }
 .device-config-card .card-head .eyebrow { display: inline-flex; align-items: center; gap: 5px; margin: 0 0 6px; color: var(--brand-strong); font-size: 9.5px; }
 .config-actions { flex-shrink: 0; }
 .device-picker-row { display: flex; align-items: center; gap: 9px; margin-top: 16px; flex-wrap: wrap; }

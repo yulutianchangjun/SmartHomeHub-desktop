@@ -1,4 +1,7 @@
-const configuredDefault = (import.meta.env.VITE_SMART_ENV_SERVER_URL as string | undefined)?.trim()
+const configuredDefault = (
+  (import.meta.env.VITE_SMARTHOMEHUB_SERVER_URL as string | undefined) ??
+  (import.meta.env.VITE_SMART_ENV_SERVER_URL as string | undefined)
+)?.trim()
 
 /** Desktop preview default. The user can change this at login and in settings. */
 export const DEFAULT_SERVER_URL = configuredDefault || 'http://127.0.0.1:8080'

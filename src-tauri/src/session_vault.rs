@@ -113,7 +113,7 @@ mod protect {
     }
 
     const CRYPTPROTECT_UI_FORBIDDEN: u32 = 0x1;
-    const ENTROPY: &[u8] = b"SmartEnvHub.Desktop.Session.v1";
+    const ENTROPY: &[u8] = b"SmartHomeHub.Desktop.Session.v1";
 
     fn last_error(prefix: &str) -> String {
         format!("{prefix}: {}", std::io::Error::last_os_error())

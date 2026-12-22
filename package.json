@@ -1,8 +1,8 @@
 {
-  "name": "smart-env-hub-desktop",
+  "name": "smart-home-hub-desktop",
   "private": true,
   "version": "0.1.0",
-  "description": "栖境桌面控制台 — Smart Environment Hub desktop client",
+  "description": "SmartHomeHub 桌面控制台 — SmartHomeHub desktop client",
   "type": "module",
   "packageManager": "pnpm@11.10.0",
   "engines": {

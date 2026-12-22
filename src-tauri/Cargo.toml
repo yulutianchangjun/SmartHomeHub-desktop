@@ -1,8 +1,8 @@
 [package]
 name = "app"
 version = "0.1.0"
-description = "Smart Environment Hub desktop client"
-authors = ["Smart Environment Hub"]
+description = "SmartHomeHub desktop client"
+authors = ["SmartHomeHub"]
 license = "UNLICENSED"
 repository = ""
 edition = "2024"

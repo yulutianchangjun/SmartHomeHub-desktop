@@ -10,11 +10,13 @@ import {
 import {
   parseCommand,
   type CommandDto,
+  type DeviceBinding,
   type DeviceEvent,
   type DeviceSummary,
   type DeviceView,
   type TelemetryHistory,
   type TelemetryLatest,
+  type UnbindResult,
   type WsEvent,
 } from '@/types/contracts'
 import { useAuthStore } from './auth'
@@ -36,6 +38,8 @@ export const useDevicesStore = defineStore('devices', () => {
   const detailErrors = ref<Record<string, string | null>>({})
   const eventsLoading = ref<Record<string, boolean>>({})
   const commandSubmitting = ref(false)
+  const bindingSubmitting = ref(false)
+  const bindingDialogOpen = ref(false)
 
   let epoch = 0
   const detailRequest: Record<string, number> = {}
@@ -69,6 +73,8 @@ export const useDevicesStore = defineStore('devices', () => {
     detailErrors.value = {}
     eventsLoading.value = {}
     commandSubmitting.value = false
+    bindingSubmitting.value = false
+    bindingDialogOpen.value = false
   }
 
   function summaryFor(id: string): DeviceSummary | undefined {
@@ -139,6 +145,47 @@ export const useDevicesStore = defineStore('devices', () => {
     if (selectedId.value === id && views.value[id]) return
     selectedId.value = id
     await loadDetail(id, Boolean(views.value[id]))
+  }
+
+  function openBindingDialog(): void {
+    bindingDialogOpen.value = true
+  }
+
+  async function bindDevice(sn: string): Promise<DeviceBinding> {
+    const tokenAtStart = auth.token
+    bindingSubmitting.value = true
+    try {
+      const binding = await api.bindDevice(sn)
+      if (auth.token !== tokenAtStart) return binding
+      await loadDevices()
+      await selectDevice(binding.deviceId)
+      return binding
+    } catch (caught) {
+      if (auth.token === tokenAtStart && isUnauthorized(caught)) {
+        await auth.expire('登录已过期，请重新登录')
+      }
+      throw caught
+    } finally {
+      bindingSubmitting.value = false
+    }
+  }
+
+  async function unbindDevice(deviceId: string): Promise<UnbindResult> {
+    const tokenAtStart = auth.token
+    bindingSubmitting.value = true
+    try {
+      const result = await api.unbindDevice(deviceId)
+      if (auth.token !== tokenAtStart) return result
+      await loadDevices()
+      return result
+    } catch (caught) {
+      if (auth.token === tokenAtStart && isUnauthorized(caught)) {
+        await auth.expire('登录已过期，请重新登录')
+      }
+      throw caught
+    } finally {
+      bindingSubmitting.value = false
+    }
   }
 
   async function loadDetail(id: string, silent = false): Promise<void> {
@@ -372,6 +419,8 @@ export const useDevicesStore = defineStore('devices', () => {
     detailErrors,
     eventsLoading,
     commandSubmitting,
+    bindingSubmitting,
+    bindingDialogOpen,
     historyKey,
     summaryFor,
     viewFor,
@@ -384,6 +433,9 @@ export const useDevicesStore = defineStore('devices', () => {
     loadDevices,
     syncFromSnapshot,
     selectDevice,
+    openBindingDialog,
+    bindDevice,
+    unbindDevice,
     loadDetail,
     loadHistory,
     loadEvents,

@@ -51,8 +51,8 @@ function clearError() {
         <div class="hero-brand">
           <div class="hero-mark"><Leaf :size="22" :stroke-width="2" /></div>
           <div>
-            <p class="hero-name">栖境</p>
-            <p class="hero-sub">SMART ENVIRONMENT HUB</p>
+            <p class="hero-name">SmartHomeHub</p>
+            <p class="hero-sub">SMART HOME HUB</p>
           </div>
         </div>
         <span class="hero-edition">DESKTOP CONSOLE · 2026</span>
@@ -90,7 +90,7 @@ function clearError() {
         </div>
       </div>
 
-      <p class="hero-foot">栖于自然 · 智在毫厘　／　Smart Environment Hub</p>
+      <p class="hero-foot">让科技融入生活　／　SmartHomeHub</p>
     </section>
 
     <section class="login-side">
@@ -105,7 +105,7 @@ function clearError() {
       <div class="login-panel">
         <p class="eyebrow login-eyebrow">WELCOME HOME</p>
         <h2>欢迎回来。</h2>
-        <p class="login-lead">登录栖境控制台，查看你的环境此刻正在发生什么。</p>
+        <p class="login-lead">登录 SmartHomeHub，让家中的每一台设备听你调度。</p>
 
         <form class="login-form" @submit.prevent="submit">
           <label class="field-block">
@@ -178,7 +178,7 @@ function clearError() {
       </div>
 
       <div class="side-foot">
-        <span>栖境桌面控制台</span>
+        <span>SmartHomeHub 桌面控制台</span>
         <span>v0.1.0 · Phase 6</span>
       </div>
     </section>

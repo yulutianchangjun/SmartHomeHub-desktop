@@ -1,8 +1,8 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
-  "productName": "栖境",
+  "productName": "SmartHomeHub",
   "version": "0.1.0",
-  "identifier": "com.smartenvhub.desktop",
+    "identifier": "com.smarthomehub.desktop",
   "build": {
     "frontendDist": "../dist",
     "devUrl": "http://127.0.0.1:5173",
@@ -12,7 +12,7 @@
   "app": {
     "windows": [
       {
-        "title": "栖境 · 智能环境中枢",
+        "title": "SmartHomeHub · 智能家居中枢",
         "width": 1360,
         "height": 860,
         "minWidth": 1040,
